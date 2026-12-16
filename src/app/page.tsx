@@ -266,13 +266,18 @@ export default function Home() {
         <div className="max-w-5xl mx-auto">
           <h2 className="font-bold text-3xl text-[#3D2B1F] mb-8">Published Apps</h2>
           <div className="grid sm:grid-cols-2 gap-4">
-            <div className="flex items-center gap-4 p-5 border border-black/[0.12] rounded">
+            <a
+              href="https://apps.apple.com/us/app/evening-bible/id6844783153"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-4 p-5 border border-black/[0.12] rounded hover:border-[#3D2B1F]/50 hover:bg-black/[0.05] transition-all"
+            >
               <span className="text-3xl shrink-0">🍎</span>
               <div>
-                <p className="text-[#3D2B1F] font-medium text-base">Apple App Store</p>
-                <p className="text-gray-600 text-sm mt-1">Coming soon</p>
+                <p className="text-[#3D2B1F] font-medium text-base">Evening Bible</p>
+                <p className="text-gray-600 text-sm mt-1">Available on the App Store ↗</p>
               </div>
-            </div>
+            </a>
             <div className="flex items-center gap-4 p-5 border border-black/[0.12] rounded">
               <span className="text-3xl shrink-0">🤖</span>
               <div>
