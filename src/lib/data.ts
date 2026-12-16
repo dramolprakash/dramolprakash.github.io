@@ -12,6 +12,8 @@ export const personal = {
   linkedin: 'https://www.linkedin.com/in/dramolprakash/',
   tableau: 'https://public.tableau.com/app/profile/amol.prakash8604/vizzes',
   leetcode: 'https://leetcode.com/u/user0929aV/',
+  neetcode: 'https://neetcode.io/user/NimbleShulker986',
+  bootdev: 'https://www.boot.dev/u/noisydistrict77',
   twitter: 'https://x.com/amolkrxk',
   instagram: 'https://www.instagram.com/amol.krxk/',
   resumeUrl: '/assets/resume.pdf',

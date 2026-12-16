@@ -24,7 +24,9 @@ All links are in `src/lib/data.ts` under the `personal` object (lines 1–19).
 | GitHub profile | `personal.github` | `https://github.com/dramolprakash` | ✅ live |
 | LinkedIn | `personal.linkedin` | `https://www.linkedin.com/in/dramolprakash/` | ✅ live |
 | Tableau public | `personal.tableau` | `https://public.tableau.com/app/profile/amol.prakash8604/vizzes` | ✅ live |
-| LeetCode | `personal.leetcode` | `https://leetcode.com/u/user0929aV/` | ✅ live |
+| LeetCode | `personal.leetcode` | `https://leetcode.com/u/user0929aV/` | (not shown on site) |
+| NeetCode | `personal.neetcode` | `https://neetcode.io/user/NimbleShulker986` | ✅ live |
+| Boot.dev | `personal.bootdev` | `https://www.boot.dev/u/noisydistrict77` | ✅ live |
 | Email | `personal.email` | `amolprakash11@gmail.com` | ✅ live |
 | Twitter / X | `personal.twitter` | `https://x.com/amolkrxk` | ✅ live |
 | Instagram | `personal.instagram` | `https://www.instagram.com/amol.krxk/` | ✅ live |
@@ -117,7 +119,7 @@ To add a third line (e.g. a role or extra degree), copy one of the `<div classNa
 |----------|-------------|
 | Sticky nav (top) | github, linkedin, tableau, email (email hidden on mobile) |
 | Hero social row (below CTAs) | github, linkedin, twitter, instagram, tableau |
-| Footer | github, linkedin, twitter, instagram, leetcode |
+| Footer | github, linkedin, twitter, instagram, neetcode, boot.dev |
 
 All of these read from `personal.*` in `data.ts` — update the field once and it updates everywhere.
 

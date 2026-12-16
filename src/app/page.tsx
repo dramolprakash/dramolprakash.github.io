@@ -314,7 +314,8 @@ export default function Home() {
           <a href={personal.linkedin}  target="_blank" rel="noopener noreferrer" className="hover:text-[#3D2B1F] transition-colors">linkedin</a>
           <a href={personal.twitter}   target="_blank" rel="noopener noreferrer" className="hover:text-[#3D2B1F] transition-colors">twitter</a>
           <a href={personal.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-[#3D2B1F] transition-colors">instagram</a>
-          <a href={personal.leetcode}  target="_blank" rel="noopener noreferrer" className="hover:text-[#3D2B1F] transition-colors">leetcode</a>
+          <a href={personal.neetcode}  target="_blank" rel="noopener noreferrer" className="hover:text-[#3D2B1F] transition-colors">neetcode</a>
+          <a href={personal.bootdev}   target="_blank" rel="noopener noreferrer" className="hover:text-[#3D2B1F] transition-colors">boot.dev</a>
         </div>
       </footer>
     </div>
