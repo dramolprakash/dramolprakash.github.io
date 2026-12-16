@@ -115,6 +115,18 @@ export const projects = [
   },
   // ── Mobile Apps ────────────────────────────────────────────────────────────
   {
+    id: 7,
+    group: 'mobile',
+    title: 'Evening Bible',
+    problem: 'Help adults and teens build a nightly Bible-reading habit — short daily verses, a streak tracker, and a guided wind-down session for reading in bed.',
+    description: 'Free, ad-free iOS Bible reader built with SwiftUI. Features a daily verse chosen from user-selected themes (hope, peace, etc.), a reading goal with streak, and a wind-down session with a Live Activity countdown on the Lock Screen and Dynamic Island. Includes the complete Berean Standard Bible (offline), full-text search, bookmarks, highlights, notes, and Home/Lock Screen widgets. Syncs privately via CloudKit. No account, no analytics, no third-party servers.',
+    tools: ['Swift', 'SwiftUI', 'WidgetKit', 'ActivityKit', 'CloudKit', 'Rive'],
+    metrics: ['Live on App Store', 'Free · no ads · no account', 'Complete BSB offline'],
+    github: 'https://apps.apple.com/us/app/evening-bible/id6844783153',
+    demo: '',
+    featured: true,
+  },
+  {
     id: 5,
     group: 'mobile',
     title: 'PillPal – Smart Medication Dispenser',
