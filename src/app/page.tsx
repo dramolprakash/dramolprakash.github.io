@@ -218,6 +218,10 @@ export default function Home() {
               <a href={personal.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-[#3D2B1F] transition-colors">instagram</a>
               <span className="text-[#3D2B1F]/30">·</span>
               <a href={personal.tableau}   target="_blank" rel="noopener noreferrer" className="hover:text-[#3D2B1F] transition-colors">tableau</a>
+              <span className="text-[#3D2B1F]/30">·</span>
+              <a href={personal.neetcode}  target="_blank" rel="noopener noreferrer" className="hover:text-[#3D2B1F] transition-colors">neetcode</a>
+              <span className="text-[#3D2B1F]/30">·</span>
+              <a href={personal.bootdev}   target="_blank" rel="noopener noreferrer" className="hover:text-[#3D2B1F] transition-colors">boot.dev</a>
             </div>
           </div>
 
