@@ -21,81 +21,47 @@ Deployment is fully automated: push to `main` → GitHub Actions builds → depl
 ### Tech Stack
 - **Next.js 14** App Router with `output: 'export'` (static site, no server)
 - **Tailwind CSS** for all styling
-- **No external animation library** — scroll reveals use `IntersectionObserver` via inline hooks; hover effects are CSS transitions in `globals.css`
+- **`@lucasmarkes/hairline`** — provides the `<Terrain>` and `<Slow>` decorative animated widgets
 
 ### File Layout
 
 ```
 src/
   app/
-    page.tsx          # Assembles all section components in order
-    layout.tsx        # Root layout with <head> metadata and Google Fonts
-    globals.css       # All custom CSS: design tokens, .reveal animations,
-                      #   .btn-primary/secondary/ghost, .gradient-text,
-                      #   .img-placeholder, .skill-badge, .card-hover
+    page.tsx          # Entire site in one file — nav, hero, projects, apps, certs, footer
+    layout.tsx        # Root layout with <head> metadata and Google Fonts (Inter)
+    globals.css       # Minimal global styles: body font/color, Tailwind directives
   lib/
-    data.ts           # ALL site content (projects, experience, skills, etc.)
-                      #   Edit here to update any text without touching components
-  components/
-    ui/
-      ImagePlaceholder.tsx   # Styled placeholder shown where real photos go
-    Navbar.tsx        # Sticky navbar with scroll-based active section tracking
-    Hero.tsx          # Typing animation, animated counters, profile photo
-    About.tsx         # Bio, lifestyle photo placeholders, highlights grid
-    Skills.tsx        # Category cards with colored icon headers + skill badges
-    Projects.tsx      # Filterable project grid with ImagePlaceholder slots
-    Experience.tsx    # Vertical timeline with dot + card layout
-    Education.tsx     # Degrees, certifications, awards — all with logo placeholders
-    Testimonials.tsx  # Quote cards with avatar placeholders
-    Contact.tsx       # mailto-based contact form + social links
-    Footer.tsx        # Nav links, social links, copyright
+    data.ts           # ALL site content (personal info, projects, certifications, etc.)
+                      #   Edit here to update text without touching page.tsx
 public/
   assets/
-    headshot_circle.png   # Existing headshot — used in Hero and About
+    headshot_circle.png   # Headshot used in Hero section
+    resume.pdf            # Resume PDF served at /assets/resume.pdf
   .nojekyll             # Prevents GitHub Pages from running Jekyll
 ```
 
+There is **no components directory** — everything is inline in `page.tsx`. Two local component functions live at the top of `page.tsx`:
+- `ProjectCard` — renders a single project row (arrow, title, github link, demo badge, tools, metric)
+- `CertCard` — renders a single certification row (arrow, name, verify badge, issuer, year)
+
 ### Design System
-All color variables are defined as CSS custom properties in `globals.css` and map to Tailwind's `slate` palette:
-- Background: `slate-950` / `slate-900` (alternating sections)
-- Cards: `slate-800/50` with `border-slate-700/50`
-- Primary accent: `blue-500` (#3B82F6)
-- Secondary accent: `cyan-500` (#06B6D4)
-- Gradient text: `.gradient-text` class (blue → cyan)
+White/manila theme — no dark mode:
+- Background: `#EBDBBC` (manila/warm white)
+- Text: `#3D2B1F` (dark brown)
+- Borders: `black/[0.12]` (subtle)
+- Hover states: `black/[0.05]` background, `[#3D2B1F]/50` border
+- Font: Inter (loaded from Google Fonts in `layout.tsx`)
 
-### Scroll Reveal Pattern
-Every section component uses this identical pattern — do not deviate:
-```tsx
-const sectionRef = useRef<HTMLElement>(null);
-useEffect(() => {
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.querySelectorAll<HTMLElement>('.reveal').forEach((el, i) => {
-          el.style.transitionDelay = `${i * 100}ms`;
-          el.classList.add('visible');
-        });
-      }
-    });
-  }, { threshold: 0.05 });
-  if (sectionRef.current) observer.observe(sectionRef.current);
-  return () => observer.disconnect();
-}, []);
-```
-Add `.reveal` to any element you want to animate in. The `.reveal` / `.reveal.visible` styles are in `globals.css`.
-
-### Image Placeholders
-Every zone where a real photo will eventually go uses `<ImagePlaceholder label="..." hint="..." shape="..."/>`.
-- `shape="circle"` — for headshots/avatars
-- `shape="wide"` — for `aspect-video` banners
-- `shape="default"` — for `aspect-[4/3]` cards
-
-When replacing a placeholder with a real image, use `next/image` with the file placed in `public/assets/`.
+### Cursor Animation
+The blinking `_` cursor after the name cycles through `CURSOR_COLORS` every tick (530 ms interval). To change colors, edit the `CURSOR_COLORS` array in `page.tsx`.
 
 ### Content Updates
-All editable content (bio text, project details, experience, skills, etc.) lives in `src/lib/data.ts`. Changing text or adding entries there automatically propagates to the relevant components — no component code needs to be touched for content-only updates.
+All editable content lives in `src/lib/data.ts`. Imports used by `page.tsx`: `personal`, `projects`, `certifications`.
+
+The file also exports `stats`, `skills`, `experience`, `education`, `awards`, `testimonials`, and `navLinks` — these are **not currently rendered** but contain complete data for future sections.
 
 ### Key Resume/Contact Links
 Update these in `src/lib/data.ts → personal`:
-- `resumeUrl` — direct link to hosted PDF resume
-- `calendlyUrl` — Calendly scheduling link
+- `resumeUrl` — path to resume PDF (currently `/assets/resume.pdf`)
+- `calendlyUrl` — Calendly link (currently `'#'` placeholder, not shown on site)
