@@ -52,6 +52,39 @@ function CertCard({ cert: c }: { cert: Cert }) {
   );
 }
 
+function VisitorStrip() {
+  const [count, setCount] = useState<number | null>(null);
+  const [geo,   setGeo]   = useState<{ country: string; code: string } | null>(null);
+
+  useEffect(() => {
+    const ns = 'dramolprakash.github.io';
+    const key = 'ap_visited';
+    const isNew = !localStorage.getItem(key);
+    fetch(`https://api.countapi.xyz/${isNew ? 'hit' : 'get'}/${ns}/visitors`)
+      .then(r => r.json())
+      .then(d => { if (isNew) localStorage.setItem(key, '1'); setCount(d.value); })
+      .catch(() => {});
+
+    fetch('https://ipapi.co/json/')
+      .then(r => r.json())
+      .then(d => { if (d.country_name && d.country_code) setGeo({ country: d.country_name, code: d.country_code }); })
+      .catch(() => {});
+  }, []);
+
+  if (count === null && geo === null) return null;
+
+  const flag = (code: string) =>
+    code.toUpperCase().split('').map(c => String.fromCodePoint(c.charCodeAt(0) + 127397)).join('');
+
+  return (
+    <div className="px-6 sm:px-8 py-3 border-t border-black/[0.08] flex items-center justify-center gap-4 text-xs text-gray-500 flex-wrap">
+      {count !== null && <span>{count.toLocaleString()} visitors</span>}
+      {count !== null && geo !== null && <span className="text-[#3D2B1F]/20">·</span>}
+      {geo   !== null && <span>Viewing from {flag(geo.code)} {geo.country}</span>}
+    </div>
+  );
+}
+
 function ProjectCard({ project: p }: { project: Project }) {
   return (
     <div className="flex items-start gap-4 p-4 border border-black/[0.12] rounded hover:border-[#3D2B1F]/50 hover:bg-black/[0.05] transition-all group">
@@ -312,6 +345,8 @@ export default function Home() {
       <div className="border-t border-black/[0.12] bg-[#EBDBBC] overflow-hidden" style={terrainVars}>
         <Slow intensity={0.5} play theme="light" />
       </div>
+
+      <VisitorStrip />
 
       {/* Footer */}
       <footer className="px-6 sm:px-8 py-6 border-t border-black/[0.12] flex items-center justify-between text-sm text-gray-600">
