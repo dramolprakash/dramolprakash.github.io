@@ -269,23 +269,26 @@ export default function Home() {
       <section id="apps" className="px-6 sm:px-8 py-12 border-t border-black/[0.12]">
         <div className="max-w-5xl mx-auto">
           <h2 className="font-bold text-3xl text-[#3D2B1F] mb-8">Published Apps</h2>
-          <div className="grid sm:grid-cols-2 gap-4">
+          <div className="space-y-3">
             <a
               href="https://apps.apple.com/us/app/evening-bible/id6844783153"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-4 p-5 border border-black/[0.12] rounded hover:border-[#3D2B1F]/50 hover:bg-black/[0.05] transition-all"
+              className="flex items-start gap-4 p-4 border border-black/[0.12] rounded hover:border-[#3D2B1F]/50 hover:bg-black/[0.05] transition-all group"
             >
-              <span className="text-3xl shrink-0">🍎</span>
-              <div>
-                <p className="text-[#3D2B1F] font-medium text-base">Evening Bible</p>
-                <p className="text-gray-600 text-sm mt-1">Available on the App Store ↗</p>
+              <span className="text-[#3D2B1F] mt-0.5 shrink-0">→</span>
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="text-[#3D2B1F] font-medium text-base">Evening Bible</span>
+                  <span className="text-sm px-2 py-0.5 border border-[#3D2B1F]/30 text-[#3D2B1F] rounded shrink-0">App Store ↗</span>
+                </div>
+                <p className="text-gray-600 text-sm mt-1">iOS · free, no ads</p>
               </div>
             </a>
-            <div className="flex items-center gap-4 p-5 border border-black/[0.12] rounded">
-              <span className="text-3xl shrink-0">🤖</span>
-              <div>
-                <p className="text-[#3D2B1F] font-medium text-base">Google Play Store</p>
+            <div className="flex items-start gap-4 p-4 border border-black/[0.12] rounded opacity-50">
+              <span className="text-[#3D2B1F] mt-0.5 shrink-0">→</span>
+              <div className="flex-1 min-w-0">
+                <span className="text-[#3D2B1F] font-medium text-base">Google Play</span>
                 <p className="text-gray-600 text-sm mt-1">Coming soon</p>
               </div>
             </div>
