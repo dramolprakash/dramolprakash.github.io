@@ -24,22 +24,17 @@ const CURSOR_COLORS = ['#E63946', '#3A86FF', '#9B5DE5', '#2A9D8F', '#FF6B6B', '#
 
 function CertCard({ cert: c }: { cert: Cert }) {
   const inner = (
-    <div className="flex items-start gap-4 p-4 border border-black/[0.12] rounded hover:border-[#3D2B1F]/50 hover:bg-black/[0.05] transition-all group">
-      <span className="text-[#3D2B1F] mt-0.5 shrink-0">→</span>
+    <div className="flex items-baseline justify-between gap-4 py-2 border-b border-black/[0.08] group">
       <div className="flex-1 min-w-0">
-        <div className="flex items-center gap-2 flex-wrap">
-          <span className="text-[#3D2B1F] font-medium text-base group-hover:text-[#3D2B1F] transition-colors">
-            {c.name}
-          </span>
-          {c.url && (
-            <span className="text-sm px-2 py-0.5 border border-[#3D2B1F]/30 text-[#3D2B1F] rounded hover:bg-[#3D2B1F]/[0.07] transition-colors shrink-0">
-              verify ↗
-            </span>
-          )}
-        </div>
-        <p className="text-gray-600 text-sm mt-1">{c.issuer}</p>
+        <span className="text-[#3D2B1F] font-medium text-sm group-hover:underline">{c.name}</span>
+        <span className="text-gray-500 text-sm"> · {c.issuer}</span>
       </div>
-      <span className="text-[#3D2B1F] text-sm whitespace-nowrap shrink-0 hidden sm:block">{c.year}</span>
+      <div className="flex items-center gap-3 shrink-0">
+        {c.url && (
+          <span className="text-xs text-[#3D2B1F]/50 group-hover:text-[#3D2B1F] transition-colors">verify ↗</span>
+        )}
+        <span className="text-gray-500 text-sm">{c.year}</span>
+      </div>
     </div>
   );
 
@@ -333,7 +328,7 @@ export default function Home() {
       <section id="certifications" className="px-6 sm:px-8 py-12 border-t border-black/[0.12]">
         <div className="max-w-5xl mx-auto">
           <h2 className="font-bold text-3xl text-[#3D2B1F] mb-8">Certifications</h2>
-          <div className="space-y-3">
+          <div className="border-t border-black/[0.12]">
             {certifications.map((cert) => (
               <CertCard key={cert.name} cert={cert} />
             ))}
