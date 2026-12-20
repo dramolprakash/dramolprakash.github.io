@@ -324,6 +324,18 @@ export default function Home() {
         </div>
       </section>
 
+      {/* GitHub Activity */}
+      <section className="px-6 sm:px-8 py-12 border-t border-black/[0.12]">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="font-bold text-3xl text-[#3D2B1F] mb-8">GitHub Activity</h2>
+          <img
+            src="/assets/isocalendar.svg"
+            alt="GitHub contribution calendar"
+            className="w-full max-w-2xl"
+          />
+        </div>
+      </section>
+
       {/* Certifications */}
       <section id="certifications" className="px-6 sm:px-8 py-12 border-t border-black/[0.12]">
         <div className="max-w-5xl mx-auto">
