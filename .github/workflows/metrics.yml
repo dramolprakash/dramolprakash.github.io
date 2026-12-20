@@ -5,6 +5,9 @@ on:
     - cron: "0 0 * * 1"      # Runs every Monday at midnight UTC
   workflow_dispatch:         # Enables manual triggering from GitHub UI
 
+permissions:
+  contents: write
+
 jobs:
   github-metrics:
     runs-on: ubuntu-latest
@@ -13,7 +16,7 @@ jobs:
         uses: lowlighter/metrics@latest
         with:
           filename: public/assets/isocalendar.svg
-          token: ${{ secrets.METRICS_TOKEN }}
+          token: ${{ github.token }}
           base: ""
           plugin_isocalendar: yes
           plugin_isocalendar_duration: full-year
