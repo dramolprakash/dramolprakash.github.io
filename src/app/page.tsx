@@ -328,11 +328,18 @@ export default function Home() {
       <section className="px-6 sm:px-8 py-12 border-t border-black/[0.12]">
         <div className="max-w-5xl mx-auto">
           <h2 className="font-bold text-3xl text-[#3D2B1F] mb-8">GitHub Activity</h2>
-          <img
-            src="https://metrics.lecoq.io/dramolprakash?template=classic&isocalendar=1&config.timezone=America%2FChicago&config.padding=0%2C+8px"
-            alt="GitHub contribution calendar"
-            className="w-full max-w-2xl"
-          />
+          <div className="flex flex-col gap-4">
+            <img
+              src="https://github-readme-stats.vercel.app/api?username=dramolprakash&show_icons=true&hide_border=true&bg_color=EBDBBC&title_color=3D2B1F&text_color=3D2B1F&icon_color=3D2B1F"
+              alt="GitHub stats"
+              className="w-full max-w-md"
+            />
+            <img
+              src="https://ghchart.rshah.org/3D2B1F/dramolprakash"
+              alt="GitHub contribution chart"
+              className="w-full max-w-2xl"
+            />
+          </div>
         </div>
       </section>
 
