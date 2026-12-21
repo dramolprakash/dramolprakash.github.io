@@ -329,7 +329,7 @@ export default function Home() {
         <div className="max-w-5xl mx-auto">
           <h2 className="font-bold text-3xl text-[#3D2B1F] mb-8">GitHub Activity</h2>
           <img
-            src="/assets/isocalendar.svg"
+            src="https://metrics.lecoq.io/dramolprakash?template=classic&isocalendar=1&config.timezone=America%2FChicago&config.padding=0%2C+8px"
             alt="GitHub contribution calendar"
             className="w-full max-w-2xl"
           />
