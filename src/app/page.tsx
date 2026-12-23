@@ -329,11 +329,18 @@ export default function Home() {
         <div className="max-w-5xl mx-auto">
           <h2 className="font-bold text-3xl text-[#3D2B1F] mb-8">GitHub Activity</h2>
           <div className="flex flex-col gap-4">
-            <img
-              src="https://github-readme-stats.vercel.app/api?username=dramolprakash&show_icons=true&hide_border=true&bg_color=EBDBBC&title_color=3D2B1F&text_color=3D2B1F&icon_color=3D2B1F"
-              alt="GitHub stats"
-              className="w-full max-w-md"
-            />
+            <div className="flex flex-wrap gap-4">
+              <img
+                src="https://github-readme-stats.vercel.app/api?username=dramolprakash&show_icons=true&hide_border=true&bg_color=EBDBBC&title_color=3D2B1F&text_color=3D2B1F&icon_color=3D2B1F"
+                alt="GitHub stats"
+                className="w-full max-w-md"
+              />
+              <img
+                src="https://github-readme-stats.vercel.app/api/top-langs/?username=dramolprakash&layout=compact&hide_border=true&bg_color=EBDBBC&title_color=3D2B1F&text_color=3D2B1F"
+                alt="Top languages"
+                className="w-full max-w-xs"
+              />
+            </div>
             <img
               src="https://ghchart.rshah.org/3D2B1F/dramolprakash"
               alt="GitHub contribution chart"
